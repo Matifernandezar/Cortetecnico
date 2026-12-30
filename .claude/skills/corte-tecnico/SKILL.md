@@ -12,22 +12,22 @@ Al usuario se le habla en rioplatense. **Todo lo que va al video y a la publicac
 ## Flujo
 1. **Verificar los datos.** Buscá cada cifra y cada paso del mecanismo antes de escribir (fabricantes, normas, organismos, universidades). A un canal de ingeniería lo corrigen en los comentarios: un número sin fuente se reemplaza por una descripción («miles de voltios») o se saca.
 2. **Escribir el guion** con la estructura de abajo.
-3. **Pasar el revisor** y corregir hasta que no queden errores: `python3 <carpeta de esta skill>/scripts/revisar_guion.py <archivo.md> [--ritmo 2.5]`. Cuenta palabras, estima la duración y devuelve las marcas de tiempo reales de cada escena. Usá esas marcas en el desglose; no las inventes. Si no podés ejecutarlo, contá a mano: segundos = palabras ÷ 2,5.
+3. **Pasar el revisor** y corregir hasta que no queden errores: `python3 <carpeta de esta skill>/scripts/revisar_guion.py <archivo.md> [--ritmo 3.07]`. Cuenta palabras, estima la duración y devuelve las marcas de tiempo reales de cada escena. Usá esas marcas en el desglose; no las inventes. Si no podés ejecutarlo, contá a mano: segundos = palabras ÷ 3,07.
 4. **Entregar los 4 entregables** en el orden y con los títulos del final. Leé `ejemplos/ep01-cables-submarinos.md` si es el primer episodio de la sesión: es la vara de calidad y de formato, y `ejemplos/ep01-escena-base.jpg` muestra cómo se ve su prompt de Blender ya renderizado.
 
 ## Guion: 6 párrafos, 4 bloques
-**Total: 120–145 palabras (apuntá a 135–145).** Con una voz pausada (2,5 palabras/s) son 54–58 s; con una rápida (3 palabras/s), 45–48 s. Quedarse en 120 con una voz rápida da un video de 40 s.
+**Total: 145–170 palabras (apuntá a 150–165).** La voz del canal, Tony, lee a 3,07 palabras/s (medido en tres narraciones): son 47–55 s de voz, más el cierre. Con 120 palabras el video quedaría en 40 s. Si algún día cambia la voz, medí su ritmo (palabras ÷ segundos) y recalculá: lo que manda es durar 48–58 s.
 
 | Párrafo | Bloque | Tiempo guía | Palabras | Qué hace |
 |---|---|---|---|---|
-| 1 | **Gancho** | 0–3 s | 7–9 ideal, nunca 15 o más | Contraste físico o dato sorprendente. La cámara ya está entrando al objeto. |
-| 2 | **Mecanismo · paso 1** | 3–14 s | 22–30 | Qué pasa primero. |
-| 3 | **Mecanismo · paso 2** | 14–25 s | 22–30 | Qué lo controla. |
-| 4 | **Mecanismo · paso 3** | 25–35 s | 22–28 | Qué lo transmite o lo frena. |
-| 5 | **Punto de falla** | 35–50 s | 30–37 | Qué pasa cuando esa pieza falla o qué la amenaza, y qué lo evita o lo arregla. |
-| 6 | **Cierre** | 50–58 s | 10–18 | Una sola pregunta, directa y fácil de contestar. |
+| 1 | **Gancho** | 0–3 s | 8–10 ideal, nunca 15 o más | Contraste físico o dato sorprendente. La cámara ya está entrando al objeto. |
+| 2 | **Mecanismo · paso 1** | 3–13 s | 26–34 | Qué pasa primero. |
+| 3 | **Mecanismo · paso 2** | 13–24 s | 26–34 | Qué lo controla. |
+| 4 | **Mecanismo · paso 3** | 24–35 s | 26–34 | Qué lo transmite o lo frena. |
+| 5 | **Punto de falla** | 35–49 s | 36–44 | Qué pasa cuando esa pieza falla o qué la amenaza, y qué lo evita o lo arregla. |
+| 6 | **Cierre** | 49–56 s | 12–20 | Una sola pregunta, directa y fácil de contestar. |
 
-- **Gancho:** en tres segundos entran unas ocho palabras. Escribí tres, quedate con el más físico y verdadero. Sirve lo que se puede *ver*: tamaño contra tarea («Este cable del grosor de una manguera mueve internet»), fuerza contra fragilidad, o una creencia al revés. Nada de «¿Sabías que…?».
+- **Gancho:** en tres segundos entran unas nueve palabras. Escribí tres, quedate con el más físico y verdadero. Sirve lo que se puede *ver*: tamaño contra tarea («Este cable del grosor de una manguera mueve internet»), fuerza contra fragilidad, o una creencia al revés. Nada de «¿Sabías que…?».
 - **Mecanismo:** cada paso responde la pregunta que dejó abierta el anterior («Pero la luz se debilita. Por eso…»). Eso sostiene la retención más que cualquier dato suelto. Una pieza nueva por paso, nombrada justo cuando se enciende en pantalla.
 - **Falla:** es el pico de tensión. Contala como mecánica («el resorte pierde tensión y la zapata muerde el riel»), no como tragedia.
 - **Cierre:** pregunta de experiencia o de elección («¿Subirías?», «¿Qué dejaría de funcionar primero en tu casa?»). Sin «suscríbete» ni despedidas.
@@ -104,13 +104,13 @@ Escribilo para que alguien (o Claude con `bpy`) arme la escena sin preguntar: me
 ```text
 <6 párrafos separados por una línea en blanco: gancho / paso 1 / paso 2 / paso 3 / falla / cierre. Sin rótulos, sin cifras, sin acotaciones.>
 ```
-<N> palabras · ≈ <seg> s a 2,5 palabras/s
+<N> palabras · ≈ <seg> s a 3,07 palabras/s
 
 ## 2. Escenas
 ### Escena 1 · Gancho · 0–3 s (cuadros 0–90)
 - **Se ve:** <objeto, corte, piezas, qué va en `#00E5FF` y qué en `#FF5722`>
 - **Cámara y transición:** <movimiento en Blender; cómo pasa a la siguiente en Remotion>
-- **Texto en pantalla:** <etiqueta de 1–5 palabras>
+- **Texto en pantalla:** `<ETIQUETA DE 1–5 PALABRAS>` → `<OTRA, SI HACE FALTA>`
 <… una por párrafo, 6 en total>
 
 ## 3. Prompt para Blender 3D
@@ -130,5 +130,5 @@ El bloque del punto 1 se pega directo en ElevenLabs, así que no lleva nada que 
 
 ## Si estás en el repositorio del canal
 - Guardá el paquete en `episodios/epNN-<tema>/paquete.md`, además de mostrarlo, y anotalo en la tabla de episodios del `README.md`. El número es el siguiente libre, salvo que el usuario diga otro.
-- **Voz:** mientras el usuario no haya elegido una (ver `CLAUDE.md`), no generes audio. Con la voz ya grabada, medí su ritmo (palabras ÷ segundos) y usalo en `--ritmo`.
+- **Voz:** Tony, «Tony - Expressive, Fast and Spontaneous» de ElevenLabs. Tiene acento de España: el texto sigue en español neutro, sin «vosotros», «coger» ni «vale».
 - Generar voz gasta créditos: solo con el OK del usuario al guion. No se publica nada ni se anuncia un MP4 que no existe.

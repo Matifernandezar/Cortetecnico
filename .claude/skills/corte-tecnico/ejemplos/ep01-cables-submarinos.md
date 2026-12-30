@@ -14,35 +14,35 @@ Pero la luz se debilita en el camino. Por eso, cada setenta kilómetros, más o 
 
 Si hoy se cortaran los cables de tu país, ¿qué dejaría de funcionar primero en tu casa?
 ```
-145 palabras · ≈ 58 s a 2,5 palabras/s (48 s con una voz rápida)
+145 palabras · ≈ 47 s de voz a 3,07 palabras/s (Tony)
 
 ## 2. Escenas
-### Escena 1 · Gancho · 0–3,6 s (cuadros 0–108)
+### Escena 1 · Gancho · 0–2,9 s (cuadros 0–88)
 - **Se ve:** el cable de aguas profundas en diagonal, con la funda titanio `#2A3441` entera. En el cuadro 12 el plano de corte la recorre y deja las capas escalonadas, con la cara cortada en `#E6EDF3` y las fibras encendidas en `#00E5FF`.
 - **Cámara y transición:** arranca cerca y ya en movimiento; entra por la punta cortada hasta que las fibras llenan el cuadro. Pasa a la escena 2 atravesando el tubo central, sin corte.
 - **Texto en pantalla:** `2 CM DE GROSOR`
 
-### Escena 2 · Mecanismo 1 · 3,6–16 s (cuadros 108–480)
+### Escena 2 · Mecanismo 1 · 2,9–13 s (cuadros 88–391)
 - **Se ve:** el interior del tubo de fibras. Pulsos `#00E5FF` corren hacia el fondo; en «noventa y nueve» la cámara sale y aparece un globo de titanio con líneas cian entre continentes.
 - **Cámara y transición:** viaja a la par de un pulso y retrocede hasta ver el globo. En Remotion, el contador sube de 90 % a 99 % con la palabra. Pasa siguiendo una de las líneas hacia el mar.
 - **Texto en pantalla:** `LUZ LÁSER` → `99 % DE LOS DATOS`
 
-### Escena 3 · Mecanismo 2 · 16–25,6 s (cuadros 480–768)
+### Escena 3 · Mecanismo 2 · 13–20,8 s (cuadros 391–625)
 - **Se ve:** el cable sobre el lecho marino. El pulso pierde brillo hasta el 25 %, entra al repetidor (cilindro de titanio con media carcasa abierta) y sale otra vez a pleno `#00E5FF`.
 - **Cámara y transición:** desplazamiento lateral a la velocidad del pulso, con freno suave sobre el repetidor en «amplifica». Pasa con un barrido del plano de corte sobre el cable.
 - **Texto en pantalla:** `REPETIDOR` → `CADA ~70 KM · 43 MI`
 
-### Escena 4 · Mecanismo 3 · 25,6–35,6 s (cuadros 768–1068)
+### Escena 4 · Mecanismo 3 · 20,8–29 s (cuadros 625–870)
 - **Se ve:** otra vez el corte escalonado. El tubo conductor se enciende con una línea `#00E5FF` que llega desde la costa y toca el repetidor; en «acero» se iluminan en `#E6EDF3` los catorce alambres.
 - **Cámara y transición:** órbita de 40° alrededor del cable, de la capa conductora a la de acero. Termina subiendo por el cable hacia una sombra que entra desde arriba.
 - **Texto en pantalla:** `COBRE: ENERGÍA` → `ACERO: RESISTENCIA`
 
-### Escena 5 · Punto de falla · 35,6–51,2 s (cuadros 1068–1536)
+### Escena 5 · Punto de falla · 29–41,7 s (cuadros 870–1251)
 - **Se ve:** corte seco. Un ancla de titanio engancha el cable, que se tensa y se tiñe de `#FF5722` desde el punto de contacto; al cortarse, el cian se apaga hacia los dos lados. Después, tres líneas cian rodean el tramo cortado y dos extremos suben hasta alinearse; cada fibra unida vuelve de naranja a cian.
 - **Cámara y transición:** sacudida corta (6 cuadros) en el tirón, giro lento alrededor de la rotura y acercamiento macro al empalme. Pasa cuando se enciende la última fibra.
 - **Texto en pantalla:** `ANCLAS Y REDES` → `~200 AVERÍAS AL AÑO` → `EMPALME`
 
-### Escena 6 · Cierre · 51,2–58 s (cuadros 1536–1740)
+### Escena 6 · Cierre · 41,7–48 s (cuadros 1251–1438)
 - **Se ve:** el cable reparado, entero y pulsando en `#00E5FF`. En los últimos 20 cuadros la funda se cierra y queda igual que en el cuadro 0.
 - **Cámara y transición:** retroceso lento hasta el encuadre inicial, para que el video se repita sin salto.
 - **Texto en pantalla:** `¿QUÉ SE APAGA PRIMERO?`
@@ -50,7 +50,7 @@ Si hoy se cortaran los cables de tu país, ¿qué dejaría de funcionar primero 
 ## 3. Prompt para Blender 3D
 ```text
 ESCENA Y RENDER
-Blender 4.2 o superior, Cycles, 1080×1920, 30 fps, cuadros 0–1740. 1 unidad = 1 cm.
+Blender 4.2 o superior, Cycles, 1080×1920, 30 fps, cuadros 0–1438. 1 unidad = 1 cm.
 Color Management: View Transform "Standard", Look None, Exposure 0, Gamma 1. Mundo de color plano #0B1117, fuerza 1.
 Estilo: clean cutaway industrial, superficies mate, sin texturas de suciedad, fondo vacío.
 
@@ -88,19 +88,19 @@ Girar la cámara 32° sobre su eje para que el cable cruce el cuadro en diagonal
 
 ANIMACIÓN CLAVE
 - 0–12: funda cerrada. 12–40: los cubos de corte entran desde la punta hasta su x final, con 4 cuadros de diferencia (ease out).
-- 40–108: la cámara avanza de distancia 26 a 4 hacia la punta (ease in-out).
-- 108–480: pulsos de largo 1.2 recorren las fibras a 12 unidades/s; en 330–400 aparece el globo.
-- 480–768: el pulso baja de emisión 1.0 a 0.25 y vuelve a 1.0 al salir del REPETIDOR (cuadro 700).
-- 768–1068: órbita de 40°; línea cian sobre el CONDUCTOR en 840–930; ACERO sube a #E6EDF3 en 1010.
-- 1068–1200: el ANCLA entra desde arriba y engancha en 1100; el cable flexiona 3 unidades; "falla" pasa de 0 a 1.
-- 1200–1536: separación de 6 unidades, rutas alternativas, extremos que se alinean y "falla" vuelve a 0 fibra por fibra.
-- 1536–1740: retroceso al encuadre inicial; el corte se cierra en 1720–1740.
+- 40–88: la cámara avanza de distancia 26 a 4 hacia la punta (ease in-out).
+- 88–391: pulsos de largo 1.2 recorren las fibras a 12 unidades/s; en 269–326 aparece el globo.
+- 391–625: el pulso baja de emisión 1.0 a 0.25 y vuelve a 1.0 al salir del REPETIDOR (cuadro 570).
+- 625–870: órbita de 40°; línea cian sobre el CONDUCTOR en 684–757; ACERO sube a #E6EDF3 en 823.
+- 870–977: el ANCLA entra desde arriba y engancha en 896; el cable flexiona 3 unidades; "falla" pasa de 0 a 1.
+- 977–1251: separación de 6 unidades, rutas alternativas, extremos que se alinean y "falla" vuelve a 0 fibra por fibra.
+- 1251–1438: retroceso al encuadre inicial; el corte se cierra en 1420–1438.
 
 POSTPROCESO
 Glare tipo Bloom, umbral 0.9, mezcla baja, solo sobre SEÑAL y FALLA. Entregar un clip por escena para montar textos y subtítulos en Remotion.
 
 EVITAR
-Vista AgX o Filmic (apagan la paleta), cámara ortográfica, logos o marcas, agua turbia, peces, partículas decorativas, naranja antes del cuadro 1068.
+Vista AgX o Filmic (apagan la paleta), cámara ortográfica, logos o marcas, agua turbia, peces, partículas decorativas, naranja antes del cuadro 870.
 ```
 
 ## 4. SEO de publicación

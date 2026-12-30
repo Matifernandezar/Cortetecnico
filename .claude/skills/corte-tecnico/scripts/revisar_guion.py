@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Revisa la locución de un episodio de Corte Técnico y calcula las marcas de tiempo por escena.
 
-Uso: python3 revisar_guion.py <paquete.md|guion.txt|-> [--ritmo 2.5]
+Uso: python3 revisar_guion.py <paquete.md|guion.txt|-> [--ritmo 3.07]
 Lee el primer bloque ```text del archivo (o todo el archivo si no hay bloque) y espera 6 párrafos:
 gancho / paso 1 / paso 2 / paso 3 / falla / cierre. Sale con código 1 si hay errores.
 """
@@ -11,8 +11,8 @@ import sys
 
 FPS = 30
 ESCENAS = ["Gancho", "Mecanismo 1", "Mecanismo 2", "Mecanismo 3", "Punto de falla", "Cierre"]
-PALABRAS = (120, 145)
-SEGUNDOS = (48, 58)
+PALABRAS = (145, 170)  # con el ritmo de Tony; si cambia la voz, recalcular para 48–58 s
+SEGUNDOS = (47, 57)  # de voz: el motor suma 0,7 s de cierre
 
 INTRO = r"\b(hola|bienvenid[oa]s?|en (?:el|este) video|hoy (?:te )?(?:vamos a|voy a|veremos)|sabías que)\b"
 VOSEO = (r"\b(vos|vosotr[oa]s|sos|tenés|podés|sabés|querés|hacés|decís|vivís|creés|usás|abrís|apretás|pensás|mirás|subís|"
@@ -42,7 +42,7 @@ def leer(ruta):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("archivo")
-    a.add_argument("--ritmo", type=float, default=2.5, help="palabras por segundo de la voz (medidas: 2,4 a 3,1)")
+    a.add_argument("--ritmo", type=float, default=3.07, help="palabras por segundo de la voz (Tony: 3,07)")
     a = a.parse_args()
     parrafos = leer(a.archivo)
     errores, avisos = [], []
@@ -51,7 +51,7 @@ def main():
 
     cuentas = [len(palabras(p)) for p in parrafos]
     total, dur = sum(cuentas), sum(cuentas) / a.ritmo
-    print(f"{total} palabras · ≈ {dur:.0f} s a {a.ritmo:g} palabras/s · {total / 3:.0f} s con una voz rápida (3/s)\n")
+    print(f"{total} palabras · ≈ {dur:.0f} s a {a.ritmo:g} palabras/s\n")
     t = 0.0
     for i, n in enumerate(cuentas):
         fin = t + n / a.ritmo
@@ -65,12 +65,12 @@ def main():
         avisos.append(f"a {a.ritmo:g} palabras/s dura {dur:.0f} s; el objetivo es {SEGUNDOS[0]}–{SEGUNDOS[1]} s")
     if cuentas and cuentas[0] >= 15:
         errores.append(f"gancho de {cuentas[0]} palabras: tiene que tener menos de 15")
-    elif cuentas and cuentas[0] > 9:
-        avisos.append(f"gancho de {cuentas[0]} palabras (≈ {cuentas[0] / a.ritmo:.1f} s): para entrar en 3 s conviene 7–9")
+    elif cuentas and cuentas[0] > 10:
+        avisos.append(f"gancho de {cuentas[0]} palabras (≈ {cuentas[0] / a.ritmo:.1f} s): para entrar en 3 s conviene 8–10")
     if parrafos and not parrafos[-1].endswith("?"):
         errores.append("el cierre tiene que terminar en una pregunta")
     if len(cuentas) == 6 and cuentas[5] > 20:
-        avisos.append(f"cierre de {cuentas[5]} palabras: conviene 10–18")
+        avisos.append(f"cierre de {cuentas[5]} palabras: conviene 12–20")
 
     for i, p in enumerate(parrafos):
         donde = ESCENAS[i] if len(parrafos) == 6 else f"Párrafo {i + 1}"
