@@ -14,7 +14,7 @@ Canal vertical (1080×1920, 30 fps, 48–58 s) de ingeniería invisible: cómo f
 - `.claude/skills/corte-tecnico/ejemplos/`: el Ep. 01 completo y su escena base renderizada, como vara de calidad.
 
 ## Voz
-«Tony - Expressive, Fast and Spontaneous» (`851ejYcv2BoNPjrkw93G`), elegida por el usuario. Lee a **3,07 palabras por segundo**: para 48–58 s hacen falta 145–170 palabras. Tiene acento de España; el guion sigue en español neutro.
+«Tony - Expressive, Fast and Spontaneous» (`851ejYcv2BoNPjrkw93G`), elegida por el usuario. Lee a **3,07 palabras por segundo**: para 48–58 s hacen falta 135–160 palabras (los últimos 4,5 s son el final con las cuentas, sin voz). Tiene acento de España; el guion sigue en español neutro.
 
 ## Pendiente
 - **Motor de producción (Remotion, Blender, narración) sin instalar:** hoy el repo entrega el paquete, no el MP4.

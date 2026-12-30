@@ -11,8 +11,8 @@ import sys
 
 FPS = 30
 ESCENAS = ["Gancho", "Mecanismo 1", "Mecanismo 2", "Mecanismo 3", "Punto de falla", "Cierre"]
-PALABRAS = (145, 170)  # con el ritmo de Tony; si cambia la voz, recalcular para 48–58 s
-SEGUNDOS = (47, 57)  # de voz: el motor suma 0,7 s de cierre
+PALABRAS = (135, 160)  # con el ritmo de Tony; si cambia la voz, recalcular para 48–58 s
+SEGUNDOS = (43, 53)  # de voz: el motor suma 5,2 s (0,7 de respiro y 4,5 del final con las cuentas)
 
 INTRO = r"\b(hola|bienvenid[oa]s?|en (?:el|este) video|hoy (?:te )?(?:vamos a|voy a|veremos)|sabías que)\b"
 VOSEO = (r"\b(vos|vosotr[oa]s|sos|tenés|podés|sabés|querés|hacés|decís|vivís|creés|usás|abrís|apretás|pensás|mirás|subís|"

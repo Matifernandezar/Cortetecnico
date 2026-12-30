@@ -16,21 +16,22 @@ Al usuario se le habla en rioplatense. **Todo lo que va al video y a la publicac
 4. **Entregar los 4 entregables** en el orden y con los títulos del final. Leé `ejemplos/ep01-cables-submarinos.md` si es el primer episodio de la sesión: es la vara de calidad y de formato, y `ejemplos/ep01-escena-base.jpg` muestra cómo se ve su prompt de Blender ya renderizado.
 
 ## Guion: 6 párrafos, 4 bloques
-**Total: 145–170 palabras (apuntá a 150–165).** La voz del canal, Tony, lee a 3,07 palabras/s (medido en tres narraciones): son 47–55 s de voz, más el cierre. Con 120 palabras el video quedaría en 40 s. Si algún día cambia la voz, medí su ritmo (palabras ÷ segundos) y recalculá: lo que manda es durar 48–58 s.
+**Total: 135–160 palabras (apuntá a 140–155).** La voz del canal, Tony, lee a 3,07 palabras/s (medido en tres narraciones): son 44–52 s de voz. Después de la pregunta va el **final con las cuentas del canal** (4,5 s, igual en todos los episodios): no se escribe ni se narra, y ya está descontado en este total. Si algún día cambia la voz, medí su ritmo (palabras ÷ segundos) y recalculá: lo que manda es durar 48–58 s.
 
 | Párrafo | Bloque | Tiempo guía | Palabras | Qué hace |
 |---|---|---|---|---|
 | 1 | **Gancho** | 0–3 s | 8–10 ideal, nunca 15 o más | Contraste físico o dato sorprendente. La cámara ya está entrando al objeto. |
-| 2 | **Mecanismo · paso 1** | 3–13 s | 26–34 | Qué pasa primero. |
-| 3 | **Mecanismo · paso 2** | 13–24 s | 26–34 | Qué lo controla. |
-| 4 | **Mecanismo · paso 3** | 24–35 s | 26–34 | Qué lo transmite o lo frena. |
-| 5 | **Punto de falla** | 35–49 s | 36–44 | Qué pasa cuando esa pieza falla o qué la amenaza, y qué lo evita o lo arregla. |
-| 6 | **Cierre** | 49–56 s | 12–20 | Una sola pregunta, directa y fácil de contestar. |
+| 2 | **Mecanismo · paso 1** | 3–12 s | 24–31 | Qué pasa primero. |
+| 3 | **Mecanismo · paso 2** | 12–22 s | 24–31 | Qué lo controla. |
+| 4 | **Mecanismo · paso 3** | 22–31 s | 24–31 | Qué lo transmite o lo frena. |
+| 5 | **Punto de falla** | 31–44 s | 33–41 | Qué pasa cuando esa pieza falla o qué la amenaza, y qué lo evita o lo arregla. |
+| 6 | **Cierre** | 44–49 s | 12–17 | Una sola pregunta, directa y fácil de contestar. |
+| — | **Final** | 4,5 s | 0 | El emblema del canal se abre en corte y enciende las cuatro cuentas. No va en el guion ni en las escenas. |
 
 - **Gancho:** en tres segundos entran unas nueve palabras. Escribí tres, quedate con el más físico y verdadero. Sirve lo que se puede *ver*: tamaño contra tarea («Este cable del grosor de una manguera mueve internet»), fuerza contra fragilidad, o una creencia al revés. Nada de «¿Sabías que…?».
 - **Mecanismo:** cada paso responde la pregunta que dejó abierta el anterior («Pero la luz se debilita. Por eso…»). Eso sostiene la retención más que cualquier dato suelto. Una pieza nueva por paso, nombrada justo cuando se enciende en pantalla.
 - **Falla:** es el pico de tensión. Contala como mecánica («el resorte pierde tensión y la zapata muerde el riel»), no como tragedia.
-- **Cierre:** pregunta de experiencia o de elección («¿Subirías?», «¿Qué dejaría de funcionar primero en tu casa?»). Sin «suscríbete» ni despedidas.
+- **Cierre:** pregunta de experiencia o de elección («¿Subirías?», «¿Qué dejaría de funcionar primero en tu casa?»). Sin «suscríbete» ni despedidas: seguir al canal lo pide el final en pantalla.
 
 ### Reglas de locución (ElevenLabs)
 - Números, porcentajes y unidades **en letras**: «noventa y nueve por ciento», «setenta kilómetros». Siglas y fórmulas, desarrolladas: «dióxido de carbono», no «CO₂».
@@ -83,7 +84,7 @@ Vertical 1080×1920, 30 fps. *Clean cutaway / isometric industrial*: un objeto r
 - Subtítulos sincronizados en y ≈ 1500, palabra activa en cian (naranja en la falla).
 - Objetos genéricos: sin marcas, logos ni diseños reconocibles de un fabricante.
 - **Cámara:** nunca quieta más de 3 s y siempre con motivo (entra, sigue la señal, rodea la falla). Las transiciones se hacen *a través* del objeto: atravesar la carcasa, seguir el pulso, barrido del plano de corte. Corte seco solo al entrar en la falla.
-- El último cuadro debe poder pegarse con el primero (loop).
+- La escena 6 termina con el objeto entero y quieto un instante: de ahí el plano de corte barre hacia el final con las cuentas.
 
 ## Prompt de Blender: lo que no puede faltar
 Escribilo para que alguien (o Claude con `bpy`) arme la escena sin preguntar: medidas reales, nombres de objetos, valores numéricos y cuadros. Estas decisiones evitan los errores típicos:
