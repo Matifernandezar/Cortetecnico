@@ -674,6 +674,9 @@ class Tiempo:
         return round(a + (b - a) * fraccion)
 
 
+CORTES = []
+
+
 def clave(dueno, ruta, cuadro, valor=None, i=-1, corte=False):
     if valor is not None:
         if i >= 0:
@@ -681,13 +684,24 @@ def clave(dueno, ruta, cuadro, valor=None, i=-1, corte=False):
         else:
             setattr(dueno, ruta, valor)
     dueno.keyframe_insert(ruta, index=i, frame=cuadro)
-    if corte:  # sostiene el valor hasta la clave siguiente: corte seco
+    if corte:
+        CORTES.append((dueno, ruta, i, cuadro))
+
+
+def aplicar_cortes():
+    """Cortes secos: el valor se sostiene hasta la clave siguiente.
+
+    Va al final porque Blender copia la interpolación de la clave vecina: marcado en el momento,
+    el corte volvía escalonadas todas las claves que se insertaban después.
+    """
+    for dueno, ruta, i, cuadro in CORTES:
         an = dueno.id_data.animation_data
         for fc in an.action.layers[0].strips[0].channelbag(an.action_slot).fcurves:
-            if fc.data_path.endswith(ruta) and (i < 0 or fc.array_index == i):
+            if fc.data_path == ruta and (i < 0 or fc.array_index == i):
                 for k in fc.keyframe_points:
                     if round(k.co.x) == cuadro:
                         k.interpolation = "CONSTANT"
+    CORTES.clear()
 
 
 def perillas(mat, nombre, claves):
@@ -737,7 +751,7 @@ def animar(T, M, rig, cam):
             o.parent = piel
             for q, v in ((0, True), (T(1, .85), False), (T(6, .42), True)):
                 clave(o, "hide_render", q, v)
-    for q, z in ((T(1, .85), -14), (T(2, .20), 0), (T(6, 0), 0), (T(6, .40), -16)):
+    for q, z in ((T(1, .85), -30), (T(2, .20), 0), (T(6, 0), 0), (T(6, .40), -40)):
         clave(piel, "location", q, z, 2)
 
     # Haces: largo = escala Z. Entran en la piel, el de A llega al bulbo; en la falla quedan solo A y B
@@ -810,6 +824,7 @@ def animar(T, M, rig, cam):
         clave(O["CONO"], "scale", q, s, 2)
     for i, s in ((0, 1), (1, 1)):
         O["CONO"].scale[i] = s
+    aplicar_cortes()
     bpy.context.scene.frame_end = fin - 1
 
 
