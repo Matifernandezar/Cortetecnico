@@ -1,0 +1,750 @@
+{
+"parrafos": [
+{
+"inicio": 0.0,
+"fin": 2.43
+},
+{
+"inicio": 2.67,
+"fin": 10.45
+},
+{
+"inicio": 10.66,
+"fin": 18.34
+},
+{
+"inicio": 18.55,
+"fin": 28.78
+},
+{
+"inicio": 29.22,
+"fin": 42.27
+},
+{
+"inicio": 42.6,
+"fin": 47.05
+}
+],
+"palabras": [
+{
+"palabra": "Este",
+"inicio": 0.0,
+"fin": 0.232
+},
+{
+"palabra": "peine",
+"inicio": 0.279,
+"fin": 0.464
+},
+{
+"palabra": "tiene",
+"inicio": 0.499,
+"fin": 0.685
+},
+{
+"palabra": "láseres",
+"inicio": 0.72,
+"fin": 1.091
+},
+{
+"palabra": "de",
+"inicio": 1.138,
+"fin": 1.196
+},
+{
+"palabra": "verdad",
+"inicio": 1.242,
+"fin": 1.544
+},
+{
+"palabra": "entre",
+"inicio": 1.602,
+"fin": 1.776
+},
+{
+"palabra": "las",
+"inicio": 1.811,
+"fin": 1.927
+},
+{
+"palabra": "púas.",
+"inicio": 1.985,
+"fin": 2.426
+},
+{
+"palabra": "Al",
+"inicio": 2.67,
+"fin": 2.775
+},
+{
+"palabra": "abrirlo",
+"inicio": 2.821,
+"fin": 3.181
+},
+{
+"palabra": "aparece",
+"inicio": 3.262,
+"fin": 3.553
+},
+{
+"palabra": "una",
+"inicio": 3.587,
+"fin": 3.68
+},
+{
+"palabra": "fila",
+"inicio": 3.738,
+"fin": 3.947
+},
+{
+"palabra": "de",
+"inicio": 3.994,
+"fin": 4.052
+},
+{
+"palabra": "diodos",
+"inicio": 4.122,
+"fin": 4.435
+},
+{
+"palabra": "láser.",
+"inicio": 4.505,
+"fin": 4.853
+},
+{
+"palabra": "Cada",
+"inicio": 4.876,
+"fin": 5.062
+},
+{
+"palabra": "uno",
+"inicio": 5.12,
+"fin": 5.306
+},
+{
+"palabra": "emite",
+"inicio": 5.375,
+"fin": 5.654
+},
+{
+"palabra": "luz",
+"inicio": 5.7,
+"fin": 5.909
+},
+{
+"palabra": "roja,",
+"inicio": 5.979,
+"fin": 6.513
+},
+{
+"palabra": "de",
+"inicio": 6.722,
+"fin": 6.78
+},
+{
+"palabra": "unos",
+"inicio": 6.827,
+"fin": 7.001
+},
+{
+"palabra": "seiscientos",
+"inicio": 7.024,
+"fin": 7.57
+},
+{
+"palabra": "cincuenta",
+"inicio": 7.593,
+"fin": 8.022
+},
+{
+"palabra": "nanómetros.",
+"inicio": 8.069,
+"fin": 8.603
+},
+{
+"palabra": "Es",
+"inicio": 8.638,
+"fin": 8.707
+},
+{
+"palabra": "tan",
+"inicio": 8.742,
+"fin": 8.858
+},
+{
+"palabra": "débil",
+"inicio": 8.905,
+"fin": 9.172
+},
+{
+"palabra": "que",
+"inicio": 9.346,
+"fin": 9.416
+},
+{
+"palabra": "no",
+"inicio": 9.462,
+"fin": 9.543
+},
+{
+"palabra": "calienta",
+"inicio": 9.578,
+"fin": 9.95
+},
+{
+"palabra": "la",
+"inicio": 9.985,
+"fin": 10.054
+},
+{
+"palabra": "piel.",
+"inicio": 10.101,
+"fin": 10.449
+},
+{
+"palabra": "Pero",
+"inicio": 10.658,
+"fin": 10.844
+},
+{
+"palabra": "el",
+"inicio": 10.867,
+"fin": 10.913
+},
+{
+"palabra": "cabello",
+"inicio": 10.96,
+"fin": 11.296
+},
+{
+"palabra": "bloquea",
+"inicio": 11.343,
+"fin": 11.703
+},
+{
+"palabra": "buena",
+"inicio": 11.738,
+"fin": 11.912
+},
+{
+"palabra": "parte",
+"inicio": 11.97,
+"fin": 12.225
+},
+{
+"palabra": "de",
+"inicio": 12.283,
+"fin": 12.33
+},
+{
+"palabra": "esa",
+"inicio": 12.353,
+"fin": 12.481
+},
+{
+"palabra": "luz.",
+"inicio": 12.527,
+"fin": 12.806
+},
+{
+"palabra": "Para",
+"inicio": 12.852,
+"fin": 13.015
+},
+{
+"palabra": "eso",
+"inicio": 13.05,
+"fin": 13.189
+},
+{
+"palabra": "están",
+"inicio": 13.212,
+"fin": 13.398
+},
+{
+"palabra": "las",
+"inicio": 13.433,
+"fin": 13.549
+},
+{
+"palabra": "púas.",
+"inicio": 13.595,
+"fin": 14.025
+},
+{
+"palabra": "Separan",
+"inicio": 14.199,
+"fin": 14.582
+},
+{
+"palabra": "el",
+"inicio": 14.64,
+"fin": 14.71
+},
+{
+"palabra": "cabello",
+"inicio": 14.768,
+"fin": 15.174
+},
+{
+"palabra": "y",
+"inicio": 15.383,
+"fin": 15.453
+},
+{
+"palabra": "abren",
+"inicio": 15.499,
+"fin": 15.825
+},
+{
+"palabra": "un",
+"inicio": 15.906,
+"fin": 15.975
+},
+{
+"palabra": "camino",
+"inicio": 16.034,
+"fin": 16.37
+},
+{
+"palabra": "directo",
+"inicio": 16.417,
+"fin": 16.893
+},
+{
+"palabra": "hasta",
+"inicio": 17.102,
+"fin": 17.357
+},
+{
+"palabra": "el",
+"inicio": 17.38,
+"fin": 17.427
+},
+{
+"palabra": "cuero",
+"inicio": 17.496,
+"fin": 17.729
+},
+{
+"palabra": "cabelludo.",
+"inicio": 17.775,
+"fin": 18.344
+},
+{
+"palabra": "¿Y",
+"inicio": 18.553,
+"fin": 18.715
+},
+{
+"palabra": "qué",
+"inicio": 18.797,
+"fin": 18.866
+},
+{
+"palabra": "hace",
+"inicio": 18.89,
+"fin": 19.017
+},
+{
+"palabra": "la",
+"inicio": 19.064,
+"fin": 19.122
+},
+{
+"palabra": "luz",
+"inicio": 19.168,
+"fin": 19.482
+},
+{
+"palabra": "ahí",
+"inicio": 19.551,
+"fin": 19.679
+},
+{
+"palabra": "abajo?",
+"inicio": 19.737,
+"fin": 20.178
+},
+{
+"palabra": "La",
+"inicio": 20.619,
+"fin": 20.712
+},
+{
+"palabra": "hipótesis",
+"inicio": 20.736,
+"fin": 21.212
+},
+{
+"palabra": "más",
+"inicio": 21.304,
+"fin": 21.444
+},
+{
+"palabra": "aceptada",
+"inicio": 21.513,
+"fin": 22.047
+},
+{
+"palabra": "es",
+"inicio": 22.326,
+"fin": 22.477
+},
+{
+"palabra": "que",
+"inicio": 22.512,
+"fin": 22.582
+},
+{
+"palabra": "las",
+"inicio": 22.616,
+"fin": 22.721
+},
+{
+"palabra": "mitocondrias",
+"inicio": 22.779,
+"fin": 23.394
+},
+{
+"palabra": "del",
+"inicio": 23.429,
+"fin": 23.522
+},
+{
+"palabra": "folículo",
+"inicio": 23.568,
+"fin": 24.079
+},
+{
+"palabra": "la",
+"inicio": 24.195,
+"fin": 24.428
+},
+{
+"palabra": "absorben.",
+"inicio": 24.602,
+"fin": 25.159
+},
+{
+"palabra": "Así",
+"inicio": 25.194,
+"fin": 25.403
+},
+{
+"palabra": "producirían",
+"inicio": 25.45,
+"fin": 26.03
+},
+{
+"palabra": "más",
+"inicio": 26.1,
+"fin": 26.274
+},
+{
+"palabra": "energía",
+"inicio": 26.32,
+"fin": 26.796
+},
+{
+"palabra": "y",
+"inicio": 26.913,
+"fin": 26.982
+},
+{
+"palabra": "alargarían",
+"inicio": 27.04,
+"fin": 27.516
+},
+{
+"palabra": "la",
+"inicio": 27.586,
+"fin": 27.656
+},
+{
+"palabra": "fase",
+"inicio": 27.714,
+"fin": 27.934
+},
+{
+"palabra": "de",
+"inicio": 27.981,
+"fin": 28.039
+},
+{
+"palabra": "crecimiento.",
+"inicio": 28.074,
+"fin": 28.782
+},
+{
+"palabra": "¿Dónde",
+"inicio": 29.223,
+"fin": 29.525
+},
+{
+"palabra": "está",
+"inicio": 29.548,
+"fin": 29.687
+},
+{
+"palabra": "el",
+"inicio": 29.722,
+"fin": 29.769
+},
+{
+"palabra": "límite?",
+"inicio": 29.803,
+"fin": 30.384
+},
+{
+"palabra": "En",
+"inicio": 30.825,
+"fin": 30.93
+},
+{
+"palabra": "un",
+"inicio": 30.999,
+"fin": 31.057
+},
+{
+"palabra": "folículo",
+"inicio": 31.104,
+"fin": 31.533
+},
+{
+"palabra": "ya",
+"inicio": 31.58,
+"fin": 31.661
+},
+{
+"palabra": "cerrado,",
+"inicio": 31.696,
+"fin": 32.125
+},
+{
+"palabra": "la",
+"inicio": 32.172,
+"fin": 32.242
+},
+{
+"palabra": "luz",
+"inicio": 32.288,
+"fin": 32.474
+},
+{
+"palabra": "no",
+"inicio": 32.543,
+"fin": 32.613
+},
+{
+"palabra": "tiene",
+"inicio": 32.659,
+"fin": 32.857
+},
+{
+"palabra": "nada",
+"inicio": 32.903,
+"fin": 33.101
+},
+{
+"palabra": "que",
+"inicio": 33.159,
+"fin": 33.24
+},
+{
+"palabra": "activar.",
+"inicio": 33.263,
+"fin": 33.855
+},
+{
+"palabra": "Tampoco",
+"inicio": 34.238,
+"fin": 34.622
+},
+{
+"palabra": "sirve",
+"inicio": 34.668,
+"fin": 34.877
+},
+{
+"palabra": "un",
+"inicio": 34.9,
+"fin": 34.958
+},
+{
+"palabra": "equipo",
+"inicio": 35.005,
+"fin": 35.318
+},
+{
+"palabra": "con",
+"inicio": 35.365,
+"fin": 35.492
+},
+{
+"palabra": "luces",
+"inicio": 35.539,
+"fin": 35.817
+},
+{
+"palabra": "rojas",
+"inicio": 35.875,
+"fin": 36.177
+},
+{
+"palabra": "de",
+"inicio": 36.224,
+"fin": 36.27
+},
+{
+"palabra": "adorno,",
+"inicio": 36.305,
+"fin": 36.839
+},
+{
+"palabra": "sin",
+"inicio": 37.164,
+"fin": 37.338
+},
+{
+"palabra": "la",
+"inicio": 37.373,
+"fin": 37.431
+},
+{
+"palabra": "potencia",
+"inicio": 37.478,
+"fin": 37.919
+},
+{
+"palabra": "ni",
+"inicio": 37.965,
+"fin": 38.023
+},
+{
+"palabra": "la",
+"inicio": 38.07,
+"fin": 38.116
+},
+{
+"palabra": "longitud",
+"inicio": 38.163,
+"fin": 38.639
+},
+{
+"palabra": "de",
+"inicio": 38.674,
+"fin": 38.732
+},
+{
+"palabra": "onda",
+"inicio": 38.79,
+"fin": 38.999
+},
+{
+"palabra": "correctas.",
+"inicio": 39.045,
+"fin": 39.684
+},
+{
+"palabra": "Y",
+"inicio": 40.009,
+"fin": 40.079
+},
+{
+"palabra": "los",
+"inicio": 40.148,
+"fin": 40.253
+},
+{
+"palabra": "ensayos",
+"inicio": 40.299,
+"fin": 40.74
+},
+{
+"palabra": "duran",
+"inicio": 40.856,
+"fin": 41.019
+},
+{
+"palabra": "apenas",
+"inicio": 41.065,
+"fin": 41.414
+},
+{
+"palabra": "seis",
+"inicio": 41.565,
+"fin": 41.82
+},
+{
+"palabra": "meses.",
+"inicio": 41.878,
+"fin": 42.273
+},
+{
+"palabra": "Después",
+"inicio": 42.598,
+"fin": 42.911
+},
+{
+"palabra": "de",
+"inicio": 42.946,
+"fin": 43.004
+},
+{
+"palabra": "verlo",
+"inicio": 43.039,
+"fin": 43.248
+},
+{
+"palabra": "por",
+"inicio": 43.306,
+"fin": 43.422
+},
+{
+"palabra": "dentro,",
+"inicio": 43.469,
+"fin": 43.817
+},
+{
+"palabra": "¿lo",
+"inicio": 44.514,
+"fin": 44.711
+},
+{
+"palabra": "probarías",
+"inicio": 44.757,
+"fin": 45.152
+},
+{
+"palabra": "tú",
+"inicio": 45.21,
+"fin": 45.373
+},
+{
+"palabra": "o",
+"inicio": 45.489,
+"fin": 45.582
+},
+{
+"palabra": "te",
+"inicio": 45.64,
+"fin": 45.721
+},
+{
+"palabra": "parece",
+"inicio": 45.756,
+"fin": 46.023
+},
+{
+"palabra": "puro",
+"inicio": 46.081,
+"fin": 46.278
+},
+{
+"palabra": "marketing?",
+"inicio": 46.313,
+"fin": 47.045
+}
+]
+}
