@@ -6,7 +6,7 @@ Ingeniería invisible: cómo funcionan por dentro las máquinas y los sistemas q
 En una sesión de Claude Code sobre este repositorio:
 
 ```
-/corte-tecnico Episodio 2: Freno de ascensor
+/corte-tecnico Episodio 3: Freno de ascensor
 ```
 
 Devuelve el guion de locución, las escenas por marcas de tiempo, el prompt para Blender 3D y los textos de publicación.
@@ -14,7 +14,7 @@ Devuelve el guion de locución, las escenas por marcas de tiempo, el prompt para
 Para revisar un guion a mano:
 
 ```
-python3 .claude/skills/corte-tecnico/scripts/revisar_guion.py episodios/ep02-freno-de-ascensor/paquete.md
+python3 .claude/skills/corte-tecnico/scripts/revisar_guion.py episodios/ep03-freno-de-ascensor/paquete.md
 ```
 
 ## Episodios
@@ -22,3 +22,4 @@ python3 .claude/skills/corte-tecnico/scripts/revisar_guion.py episodios/ep02-fre
 | Ep. | Tema | Estado |
 |---|---|---|
 | 01 | [Cables submarinos de internet](episodios/ep01-cables-submarinos/paquete.md) | Paquete listo, sin voz |
+| 02 | [Lector de huella bajo la pantalla](episodios/ep02-huella-bajo-pantalla/paquete.md) | Paquete listo, sin voz |
