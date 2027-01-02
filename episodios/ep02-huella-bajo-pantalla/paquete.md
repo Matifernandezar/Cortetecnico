@@ -14,30 +14,32 @@ Ahora empapa el dedo: el agua llena los surcos y el eco se aplana. Al secarlo, v
 
 ¿Cuál prefieres para tu teléfono: huella en pantalla, botón lateral o desbloqueo facial?
 ```
-145 palabras · ≈ 47 s de voz a 3,07 palabras/s (Tony) · ≈ 52 s de video con el respiro y el final de las cuentas
+145 palabras · 51,9 s de voz medidos (Tony, 2,79 palabras/s) · ≈ 57 s de video con el respiro y el final de las cuentas
+
+**Voz generada:** [narracion.mp3](narracion.mp3) (ElevenLabs, `eleven_multilingual_v2`, ajustes propios de la voz) y [narracion-tiempos.json](narracion-tiempos.json) (inicio y fin de cada palabra, para los subtítulos). Las marcas de abajo salen de este audio, no de la estimación del revisor.
 
 ## 2. Escenas
-### Escena 1 · Gancho · 0–2,9 s (cuadros 0–88)
+### Escena 1 · Gancho · 0–3,1 s (cuadros 0–94)
 - **Se ve:** la yema apoyada sobre un teléfono cerrado, todo en titanio `#2A3441` sobre `#0B1117`. El plano de corte atraviesa dedo y teléfono, la cara cortada queda en `#E6EDF3` y las capas se separan. En «escuchan» suben tres frentes de onda `#00E5FF` desde el sensor.
 - **Cámara y transición:** arranca en movimiento y se mete hacia el punto de contacto. Pasa a la escena 2 atravesando el vidrio, sin corte.
 - **Texto en pantalla:** `NO ES UNA FOTO` → `ES SONIDO`
 
-### Escena 2 · Mecanismo 1 · 2,9–10,4 s (cuadros 88–313)
+### Escena 2 · Mecanismo 1 · 3,1–11,5 s (cuadros 94–345)
 - **Se ve:** el sándwich en corte escalonado: vidrio, panel OLED con su matriz de píxeles y sensor. Cada capa se ilumina en `#E6EDF3` cuando la nombra la voz. En «uno mira» aparece la lente sobre el sensor; en «otro escucha», la lente se va y sale un frente de onda `#00E5FF`.
 - **Cámara y transición:** baja capa por capa como un ascensor, siempre en isométrica, y frena en el sensor. Pasa cuando la lente vuelve y se enciende el panel.
 - **Texto en pantalla:** `VIDRIO` → `PANEL OLED` → `SENSOR`
 
-### Escena 3 · Mecanismo 2 · 10,4–19,2 s (cuadros 313–577)
+### Escena 3 · Mecanismo 2 · 11,5–21,2 s (cuadros 345–635)
 - **Se ve:** se encienden los píxeles bajo el dedo y salen rayos rectos `#00E5FF` hacia la yema. Rebotan, cruzan el panel entre los píxeles y la lente los junta sobre el sensor. En «foto» la lente se desvanece y queda la huella impresa en líneas cian, plana.
 - **Cámara y transición:** sigue un rayo de ida y vuelta. En «sin relieve» baja hasta quedar casi rasante (14°) y se nota que la foto no tiene espesor. Pasa desde ese mismo ángulo: la huella plana es el punto de partida de la escena 4.
 - **Texto en pantalla:** `ÓPTICO: LUZ` → `FOTO 2D`
 
-### Escena 4 · Mecanismo 3 · 19,2–30,3 s (cuadros 577–909)
+### Escena 4 · Mecanismo 3 · 21,2–34,6 s (cuadros 635–1037)
 - **Se ve:** tres frentes de onda `#00E5FF` suben del sensor hasta la yema. Primer plano del corte: bajo cada cresta vuelve un eco fino y tenue; bajo cada surco, uno grueso y a pleno cian. En «mapa» los ecos golpean el sensor y la huella plana se levanta como malla 3D.
 - **Cámara y transición:** sube con el pulso, se detiene en macro sobre crestas y surcos, y retrocede al encuadre base mientras la malla gana altura. Pasa con corte seco.
 - **Texto en pantalla:** `ULTRASONIDO` → `CRESTA: ECO DÉBIL` → `SURCO: ECO FUERTE` → `MAPA 3D`
 
-### Escena 5 · Punto de falla · 30,3–43 s (cuadros 909–1290)
+### Escena 5 · Punto de falla · 34,6–47 s (cuadros 1037–1411)
 - **Se ve:** tres golpes.
   1. El agua llena los surcos, todos los ecos quedan iguales y pasan de cian a `#FF5722`; la malla se aplana. En «al secarlo» se retira el agua y la malla vuelve a levantarse en cian.
   2. Baja un vidrio templado grueso, pegado solo por los bordes. La bolsa de aire se enciende en `#FF5722`, los ecos rebotan ahí y la malla se deforma otra vez.
@@ -45,7 +47,7 @@ Ahora empapa el dedo: el agua llena los surcos y el eco se aplana. Al secarlo, v
 - **Cámara y transición:** macro fija en el contacto con deriva lenta, sacudida de 6 cuadros cuando el vidrio apoya y giro de 20° para mostrar la lámina de canto. Pasa cuando la lámina se retira.
 - **Texto en pantalla:** `AGUA EN LOS SURCOS` → `AIRE ATRAPADO` → `COPIA PLANA`
 
-### Escena 6 · Cierre · 43–47,2 s (cuadros 1290–1417)
+### Escena 6 · Cierre · 47–51,9 s (cuadros 1411–1558)
 - **Se ve:** vuelve el dedo entero, las capas se juntan y el corte se cierra. Un anillo `#00E5FF` bajo la yema confirma la lectura. Los últimos 20 cuadros, el teléfono queda entero y quieto.
 - **Cámara y transición:** retroceso lento hasta el encuadre del cuadro 0. De ahí, el plano de corte barre hacia el final con las cuentas.
 - **Texto en pantalla:** `¿PANTALLA, BOTÓN O CARA?`
@@ -53,7 +55,7 @@ Ahora empapa el dedo: el agua llena los surcos y el eco se aplana. Al secarlo, v
 ## 3. Prompt para Blender 3D
 ```text
 ESCENA Y RENDER
-Blender 4.2 o superior, Cycles, 1080×1920, 30 fps, cuadros 0–1417. 1 unidad = 1 mm.
+Blender 4.2 o superior, Cycles, 1080×1920, 30 fps, cuadros 0–1558. 1 unidad = 1 mm.
 Color Management: View Transform "Standard", Look None, Exposure 0, Gamma 1. Mundo de color plano #0B1117, fuerza 1.
 Estilo: clean cutaway industrial, superficies mate, sin texturas de suciedad, fondo vacío.
 Fuera de escala a propósito: grosor de las capas y relieve de la huella (en la realidad, décimas y centésimas de milímetro).
@@ -109,21 +111,21 @@ Perspectiva, 90 mm, sensor vertical de 36 mm, 45° de giro, 35° de elevación, 
 
 CUADRO DE REFERENCIA (imagen fija): cámara BASE, capas separadas y cortadas, ECO_SURCO y ECO_CRESTA visibles, MAPA_HUELLA con relieve 1.1, todo en SEÑAL.
 
-ANIMACIÓN CLAVE
-- 0–88: cámara de CERRADO a BASE (0–60) y avance hacia MACRO. Los cubos de corte entran en 12–40 con 4 cuadros de diferencia; las capas se separan en 30–60; FRENTE sale en 78.
-- 88–313: se iluminan VIDRIO (107), PANEL_OLED (137) y SENSOR (225). LENTE visible en 264–290; FRENTE en 303.
-- 313–577: PIXELES encendidos en 352; RAYO sube en 362–395, baja en 401–440 y cruza la LENTE en 469–489. FOTO_2D aparece en 518 y la LENTE se va; cámara a RASANTE en 537–570.
-- 577–909: FRENTE sube en 635–690 (cámara a MACRO). ECO_CRESTA baja en 704–740, ECO_SURCO en 752–821. FOTO_2D se funde en MAPA_HUELLA y "relieve" pasa de 0 a 1.1 en 840–890; cámara a BASE.
-- 909–1065: cámara MACRO. AGUA entra en 938–977; "falla" de 0 a 1 y "relieve" de 1.1 a 0.15 en 997–1036. En 1046–1070 se retira el AGUA y los dos valores vuelven.
-- 1075–1163: DEDO sube, VIDRIO_TEMPLADO baja en 1085–1115, AIRE se enciende en 1124; "falla" a 1 y "relieve" a 0.15 en 1134–1163.
-- 1173–1290: salen VIDRIO_TEMPLADO y DEDO; vuelven LENTE y FOTO_2D; COPIA apoya en 1231 y FOTO_2D pasa a FALLA en 1261.
-- 1290–1417: vuelve el DEDO, capas y cubos a "cerrado" en 1310–1375, anillo SEÑAL bajo la yema en 1380, cámara a CERRADO. Quieto de 1397 a 1417.
+ANIMACIÓN CLAVE (cuadros medidos sobre la narración)
+- 0–94: cámara de CERRADO a BASE (0–64) y avance hacia MACRO. Los cubos de corte entran en 12–40 con 4 cuadros de diferencia; las capas se separan en 30–60; FRENTE sale en 75.
+- 94–345: se iluminan VIDRIO (106), PANEL_OLED (136) y SENSOR (236). LENTE visible en 290–314; FRENTE en 319.
+- 345–635: PIXELES encendidos en 381; RAYO sube en 394–428, baja en 436–471 y cruza la LENTE en 497–520. FOTO_2D aparece en 551 y la LENTE se va; cámara a RASANTE en 575–612.
+- 635–1037: FRENTE sube en 702–775 (cámara a MACRO). ECO_CRESTA baja en 798–840, ECO_SURCO en 856–940. FOTO_2D se funde en MAPA_HUELLA y "relieve" pasa de 0 a 1.1 en 976–1026; cámara a BASE.
+- 1037–1195: cámara MACRO. AGUA entra en 1060–1100; "falla" de 0 a 1 y "relieve" de 1.1 a 0.15 en 1119–1158. En 1161–1195 se retira el AGUA y los dos valores vuelven.
+- 1197–1310: DEDO sube, VIDRIO_TEMPLADO baja en 1202–1240, AIRE se enciende en 1246; "falla" a 1 y "relieve" a 0.15 en 1262–1300.
+- 1310–1411: salen VIDRIO_TEMPLADO y DEDO; "falla" a 0; vuelven LENTE y FOTO_2D; COPIA apoya en 1358 y FOTO_2D pasa a FALLA en 1391.
+- 1411–1558: vuelve el DEDO, capas y cubos a "cerrado" en 1430–1500, anillo SEÑAL bajo la yema en 1515, cámara a CERRADO. Quieto de 1538 a 1558.
 
 POSTPROCESO
 Glare tipo Bloom, umbral 0.9, mezcla baja, solo sobre SEÑAL y FALLA. Entregar un clip por escena para montar textos y subtítulos en Remotion.
 
 EVITAR
-Vista AgX o Filmic (apagan la paleta), cámara ortográfica, logos o modelos reconocibles, piel realista, íconos de candado, ondas dibujadas como señal wifi, naranja antes del cuadro 997.
+Vista AgX o Filmic (apagan la paleta), cámara ortográfica, logos o modelos reconocibles, piel realista, íconos de candado, ondas dibujadas como señal wifi, naranja antes del cuadro 1119.
 ```
 
 ## 4. SEO de publicación

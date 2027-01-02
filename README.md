@@ -22,4 +22,4 @@ python3 .claude/skills/corte-tecnico/scripts/revisar_guion.py episodios/ep03-fre
 | Ep. | Tema | Estado |
 |---|---|---|
 | 01 | [Cables submarinos de internet](episodios/ep01-cables-submarinos/paquete.md) | Paquete listo, sin voz |
-| 02 | [Lector de huella bajo la pantalla](episodios/ep02-huella-bajo-pantalla/paquete.md) | Paquete listo, sin voz |
+| 02 | [Lector de huella bajo la pantalla](episodios/ep02-huella-bajo-pantalla/paquete.md) | Paquete y voz listos, sin video |
