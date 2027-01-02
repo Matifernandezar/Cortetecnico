@@ -4,12 +4,16 @@
   python3 escena_base.py --cuadro 90 300 --salida out        renderiza cuadros sueltos (PNG)
   python3 escena_base.py --bloque 2 --salida out             renderiza un bloque y lo deja en MP4
 Con Blender instalado: blender -b -P escena_base.py -- --bloque 2
-Opciones: --escala 50 (media resolución) · --paso 2 (15 fps) · --muestras 32 · --marcas voz
+  python3 escena_base.py --bloque 1 2 3 4 5 6 --unir         los seis bloques y el video entero con la voz
+Opciones: --escala 50 (media resolución) · --paso 2 (15 fps) · --muestras 32
+
+Los tiempos salen de ../voz/tiempos.json: cada acción está atada a una palabra de la locución.
 
 1 unidad = 1 cm en el peine. Piel, folículos, mitocondrias y haces van ampliados (fuera de escala).
 Eje X = largo del peine (mango hacia +X) · plano de corte en Y = 0, cámara del lado Y < 0 · Z arriba.
 """
 import argparse
+import json
 import math
 import os
 import random
@@ -21,12 +25,7 @@ import bmesh  # después de bpy: recién ahí existe
 from mathutils import Matrix, Vector
 
 FPS = 30
-# Segundos en que empieza cada bloque, más el final. «prompt»: las marcas del paquete.
-# «voz»: el guion actual leído por Tony a 3,07 palabras/s (el párrafo 3 se reparte entre los bloques 3 y 4).
-MARCAS = {
-    "prompt": (0, 4, 15, 26, 36, 50, 56),
-    "voz": (0, 7.2, 18.6, 27.4, 34.9, 43.6, 49.2),
-}
+VOZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "voz")
 NOMBRES = ("gancho", "diodos", "puas-flujo", "atp", "limite", "cierre")
 
 FONDO, TITANIO, HUMO = "#0B1117", "#2A3441", "#E6EDF3"
@@ -294,7 +293,7 @@ def crear_materiales():
         oscuro=material("PLASTICO_OSCURO", "#10181F", 0.0, 0.45),
         placa=material("PLACA_PCB", PLACA, 0.1, 0.5),
         celda=material("CELDA", "#46566A", 0.5, 0.4),
-        pua=material("PUA_TRANSLUCIDA", "#DCEBF5", 0.0, 0.12, Transmission_Weight=0.85, IOR=1.49),
+        pua=material("PUA_TRANSLUCIDA", "#DCEBF5", 0.0, 0.12, Transmission_Weight=0.85, IOR=1.49, Emission_Color=lin(CIAN), Emission_Strength=0.0),
         epidermis=material("EPIDERMIS", "#7F97AA", 0.0, 0.45, Alpha=0.55),
         dermis=material("DERMIS", "#1D2935", 0.0, 0.8),
         hipodermis=material("HIPODERMIS", "#151E28", 0.0, 0.85),
@@ -303,7 +302,7 @@ def crear_materiales():
         mito=material("MITOCONDRIA", "#A9C4D4", 0.0, 0.3, Alpha=0.3),
         led=material("LED_PLASTICO", "#8C6150", 0.0, 0.3, Emission_Color=lin(NARANJA), Emission_Strength=0.45),
         pista=senal("SENAL_PISTAS", nivel=0.35, ganancia=0.9, frecuencia=0.35, velocidad=1.0),
-        capilar=senal("SENAL_CAPILARES", nivel=0.10, ganancia=0.0, frecuencia=0.28, velocidad=0.9, base="#245060"),
+        capilar=senal("SENAL_CAPILARES", nivel=0.14, ganancia=0.5, frecuencia=0.28, velocidad=0.9, base="#245060"),
         cresta=senal("SENAL_ATP", nivel=0.06, frecuencia=1.0, velocidad=0.7, base="#315665"),
         atp=senal("PARTICULA_ATP", nivel=1.0),
         lente=senal("LENTE_DIODO", nivel=0.0, base="#05080B"),
@@ -665,13 +664,24 @@ def crear_mundo():
 
 # ───────────────────────── animación ─────────────────────────
 class Tiempo:
-    def __init__(self, marcas):
-        self.m = [round(s * FPS) for s in marcas]
+    """Cuadros de la locución. T(bloque) = comienzo del bloque (7 = final); T.en("púas", 2) = segunda vez que dice «púas»."""
 
-    def __call__(self, bloque, fraccion=0.0):
-        """Cuadro que cae en esa fracción del bloque (1–6)."""
-        a, b = self.m[bloque - 1], self.m[bloque]
-        return round(a + (b - a) * fraccion)
+    def __init__(self):
+        with open(os.path.join(VOZ, "tiempos.json"), encoding="utf-8") as f:
+            d = json.load(f)
+        self.palabras = [(p["palabra"].strip("¿?¡!.,:;«»").lower(), p["inicio"]) for p in d["palabras"]]
+        seg = [0] + [p["inicio"] - 0.12 for p in d["parrafos"][1:]] + [d["parrafos"][-1]["fin"] + 0.7]
+        self.m = [round(s * FPS) for s in seg]
+
+    def __call__(self, bloque):
+        return self.m[bloque - 1]
+
+    def en(self, palabra, vez=1, mas=0.0):
+        """Cuadro en que empieza esa palabra, corrido `mas` segundos."""
+        veces = [s for w, s in self.palabras if w == palabra]
+        if len(veces) < vez:
+            raise ValueError(f"La locución no dice «{palabra}» {vez} veces: ajustar esa acción en animar()")
+        return round((veces[vez - 1] + mas) * FPS)
 
 
 CORTES = []
@@ -711,80 +721,92 @@ def perillas(mat, nombre, claves):
 
 
 def animar(T, M, rig, cam):
-    O = bpy.data.objects
-    fin = T.m[6]
+    O, en = bpy.data.objects, T.en
+    corte = T(5) - 1  # último cuadro antes del corte seco a la falla
 
-    # Cámara: (cuadro, mira a, distancia, órbita°, elevación°, giro propio°, diafragma)
+    # Cámara: (cuadro, mira a, distancia, órbita°, elevación°, giro propio°)
     tomas = [
-        (T(1, 0), (4.6, 0, 1.0), 67, -47, 33, -30), (T(1, .62), (4.4, 0, 1.0), 62, -45, 35, -30),
-        (T(1, 1), (0.8, 0, 0.6), 32, -36, 27, -14),
-        (T(2, .28), (-1.0, 0, -0.9), 21, -24, 15, 3), (T(2, .65), (-0.2, 0, -1.1), 19.5, -8, 11, 0),
-        (T(2, 1), (1.6, 0, -1.3), 18.5, 10, 11, -2),
-        (T(3, .35), (0.2, 0, -1.9), 18, 2, 14, -1), (T(3, .75), (-1.9, 0, -3.3), 21, -12, 10, 0),
-        (T(3, 1), (-2.1, 0, -4.0), 17, -12, 7, 0),
-        (T(4, .25), (-2.05, 0, -4.75), 8.6, -8, 5, 0), (T(4, .7), (-2.1, 0, -4.7), 8.0, 10, 4, 0),
-        (T(4, 1) - 1, (-2.15, 0, -4.4), 9.2, 16, 5, 0),
-        (T(5, 0), (2.25, 0, -2.5), 15, 20, 10, 0), (T(5, .40), (2.1, 0, -2.9), 18, 8, 9, 0),
-        (T(5, .62), (0.0, 0, -2.3), 31, -5, 9, 0), (T(5, 1), (-0.3, 0, -2.3), 33, -15, 11, 0),
-        (T(6, .55), (4.5, 0, 1.0), 66, -46, 34, -30), (T(6, .85), (4.6, 0, 1.0), 67, -47, 33, -30),
+        # 1 · Este peine tiene láseres de verdad entre las púas (casi de frente: a 45° cada púa tapa un haz)
+        (0, (3.9, 0, 0.3), 66, -24, 15, -50), (en("láseres", 1, .1), (2.4, 0, 0.0), 54, -21, 13, -44),
+        (en("púas", 1, .3), (0.3, 0, 0.0), 29, -18, 11, -24),
+        # 2 · Al abrirlo aparece una fila de diodos láser
+        (en("aparece", 1, .2), (0.2, 0, 0.5), 28, -22, 16, -13), (en("diodos", 1, .3), (-0.8, 0, -0.4), 22, -21, 15, -4),
+        (en("luz", 1), (-0.6, 0, -0.9), 19, -14, 12, 0), (en("débil"), (0.3, 0, -1.5), 16, 0, 11, -1),
+        # 3 · Pero el cabello bloquea… las púas separan y abren un camino
+        (en("bloquea", 1, .4), (0.4, 0, -1.3), 12.5, 5, 15, 0), (en("púas", 2), (0.1, 0, -1.2), 12, -2, 14, 0),
+        (en("abren"), (-0.6, 0, -1.5), 14, -8, 12, 0), (en("cuero"), (-1.7, 0, -2.5), 17, -12, 10, 0),
+        # 4 · ¿Y qué hace la luz ahí abajo?
+        (en("la", 3, .1), (-2.05, 0, -4.6), 9.6, -9, 5, 0), (en("folículo", 1), (-2.05, 0, -4.75), 8.2, -2, 4, 0),
+        (en("energía"), (-2.1, 0, -4.65), 8.2, 8, 4, 0), (corte, (-2.6, 0, -3.3), 14.5, 14, 6, 0),
+        # 5 · ¿Dónde está el límite?
+        (T(5), (2.25, 0, -2.5), 15, 20, 10, 0), (en("activar"), (2.1, 0, -2.9), 18, 8, 9, 0),
+        (en("rojas"), (0.0, 0, -2.3), 30, -3, 9, 0), (en("ensayos"), (-0.1, 0, -2.3), 32, -12, 10, 0),
+        # 6 · Después de verlo por dentro…
+        (T(6), (0.1, 0, -2.1), 34, -18, 12, 0), (en("lo", 1, .2), (3.9, 0, 0.7), 60, -44, 34, -27),
+        (en("parece"), (4.6, 0, 1.0), 67, -47, 33, -30),
     ]
     for q, mira, d, orb, ele, giro in tomas:
-        corte = q == T(4, 1) - 1
-        clave(rig, "location", q, mira, corte=corte)
+        c = q == corte
+        clave(rig, "location", q, mira, corte=c)
         for i, v in ((0, 90 - ele), (2, orb)):
-            clave(rig, "rotation_euler", q, math.radians(v), i, corte)
-        clave(cam, "location", q, d, 2, corte)
-        clave(cam, "rotation_euler", q, math.radians(giro), 2, corte)
+            clave(rig, "rotation_euler", q, math.radians(v), i, c)
+        clave(cam, "location", q, d, 2, c)
+        clave(cam, "rotation_euler", q, math.radians(giro), 2, c)
 
-    # Carcasa frontal: se separa, sube y sale; vuelve a cerrar en el final
+    # Carcasa frontal: se separa y sube en «Al abrirlo»; vuelve a cerrar en la pregunta final
     f = O["CARCASA_FRONTAL"]
-    for q, p in ((T(1, .14), (0, 0, 0)), (T(1, .30), (0, -1.6, 0.4)), (T(1, .62), (1.5, -3.0, 22)),
-                 (T(6, .30), (1.5, -3.0, 22)), (T(6, .62), (0, -1.6, 0.4)), (T(6, .78), (0, 0, 0))):
+    for q, p in ((en("púas", 1, .35), (0, 0, 0)), (en("abrirlo"), (0, -1.6, 0.4)), (en("una", 1, .15), (1.5, -3.0, 22)),
+                 (en("dentro", 1, .2), (1.5, -3.0, 22)), (en("tú", 1, .1), (0, -1.6, 0.4)), (en("puro", 1, -.1), (0, 0, 0))):
         clave(f, "location", q, p)
-    for q, v in ((0, False), (T(1, .66), True), (T(6, .28), False)):
+    for q, v in ((0, False), (en("una", 1, .18), True), (en("dentro", 1, .2), False)):
         clave(f, "hide_render", q, v)
 
-    # Piel: entra desde abajo en el bloque 2 y se retira en el cierre
+    # Piel: entra desde abajo antes de «emite luz» y se retira en el cierre
     piel = vacio("PIEL_ENTRADA", (0, 0, 0), bpy.data.collections["CUERO_CABELLUDO"])
     for o in bpy.data.collections["CUERO_CABELLUDO"].objects:
         if o is not piel:
             o.parent = piel
-            for q, v in ((0, True), (T(1, .85), False), (T(6, .42), True)):
+            for q, v in ((0, True), (en("una"), False), (en("dentro", 1, .5), True)):
                 clave(o, "hide_render", q, v)
-    for q, z in ((T(1, .85), -30), (T(2, .20), 0), (T(6, 0), 0), (T(6, .40), -40)):
+    for q, z in ((en("una"), -30), (en("cada", 1, .1), 0), (T(6), 0), (en("dentro", 1, .45), -40)):
         clave(piel, "location", q, z, 2)
 
-    # Haces: largo = escala Z. Entran en la piel, el de A llega al bulbo; en la falla quedan solo A y B
-    apagado = 0.001
-    sup, hondo = -0.14 - PIEL, -0.14 + 3.75
+    # Haces (largo = escala Z). Asoman entre las púas en el gancho, se encienden en fila en «emite» y tocan la piel;
+    # solo entran cuando las púas abren el camino. En la falla quedan los de A y B.
+    apagado, sup, hondo = 0.001, -0.14 - PIEL, -0.14 + 3.75
     for i in DIODOS:
-        h, q0 = O[f"HAZ_{i + 5}"], T(2, .24 + 0.035 * (i + 4))
-        llega = -0.14 + 4.5 if i == FOL_A else (sup + 0.4 if i == FOL_B else hondo - 0.28 * abs(i - FOL_A) * 0.6)
-        ks = [(0, apagado), (q0, apagado), (q0 + 9, sup), (T(2, .72), sup), (T(2, .90), llega)]
+        h, q1, q2 = O[f"HAZ_{i + 5}"], en("láseres") + 2 * (i + 4), en("emite") + 3 * (i + 4)
+        llega = -0.14 + 4.5 if i == FOL_A else (sup + 0.4 if i == FOL_B else hondo - 0.17 * abs(i - FOL_A))
+        ks = [(0, apagado), (q1, apagado), (q1 + 7, sup), (en("al"), sup), (en("abrirlo", 1, .2), apagado),
+              (q2, apagado), (q2 + 9, sup), (en("camino"), sup), (en("cuero"), llega), (corte, llega)]
         if i == FOL_A:
-            ks += [(T(6, 0), llega), (T(6, .12), apagado)]
+            ks += [(T(6), llega), (T(6) + 18, apagado)]
         elif i == FOL_B:
-            ks += [(T(4, 1) - 1, llega), (T(5, 0), apagado), (T(5, .05), apagado), (T(5, .09), sup - 0.17), (T(6, 0), sup - 0.17), (T(6, .12), apagado)]
+            ks += [(T(5), apagado), (en("cerrado", 1, .3), apagado), (en("luz", 4), sup - 0.17), (T(6), sup - 0.17), (T(6) + 18, apagado)]
         else:
-            ks += [(T(4, 1) - 1, llega), (T(5, 0), apagado)]
+            ks += [(T(5), apagado)]
         for q, v in ks:
-            clave(h, "scale", q, v, 2, corte=q == T(4, 1) - 1)
-        for q, v in ((0, True), (q0, False), (T(6, .12), True)) if i in (FOL_A, FOL_B) else ((0, True), (q0, False), (T(5, 0), True)):
+            clave(h, "scale", q, v, 2, corte=q == corte)
+        for q, v in ((0, True), (q1, False), (en("abrirlo", 1, .2), True), (q2, False), (T(6) + 18 if i in (FOL_A, FOL_B) else T(5), True)):
             for hijo in h.children:
                 clave(hijo, "hide_render", q, v)
-    perillas(M["lente"], "nivel", ((T(2, .18), 0), (T(2, .30), 1), (T(6, 0), 1), (T(6, .12), 0)))
+    perillas(M["lente"], "nivel", ((en("láseres"), 0), (en("láseres", 1, .2), 1), (en("al"), 1), (en("abrirlo", 1, .2), 0),
+                                   (en("emite"), 0), (en("luz", 1), 1), (T(6), 1), (T(6) + 18, 0)))
+    for mat, pleno in (("nucleo", 1.0), ("aura", 0.95)):  # el cabello se come parte de la luz hasta que lo apartan
+        perillas(M[mat], "fuerza", ((en("cabello", 1), pleno), (en("bloquea", 1, .4), pleno * .45), (en("separan", 1, .3), pleno * .45), (en("abren", 1, .3), pleno)))
 
-    # Púas: apartan el cabello; los capilares toman ritmo
+    # Púas: se marcan al nombrarlas y apartan el cabello
+    brillo = M["pua"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+    for q, v in ((en("están"), 0), (en("púas", 2, .2), 0.16), (en("separan", 1, .5), 0.16), (en("camino"), 0)):
+        clave(brillo, "default_value", q, v)
     k = O["CABELLO"].data.shape_keys.key_blocks["separado"]
-    for q, v in ((T(3, .04), 0), (T(3, .34), 1), (T(6, 0), 1)):
+    for q, v in ((en("separan"), 0), (en("abren", 1, .2), 1)):
         clave(k, "value", q, v)
-    perillas(M["capilar"], "ganancia", ((T(3, .30), 0), (T(3, .55), 1.0)))
-    perillas(M["capilar"], "nivel", ((T(3, .30), 0.10), (T(3, .55), 0.28)))
 
     # ATP: crestas encendidas, partículas que suben por la vaina y pelo que engrosa
-    perillas(M["cresta"], "nivel", ((T(4, .12), 0.06), (T(4, .40), 1.0)))
+    perillas(M["cresta"], "nivel", ((en("mitocondrias"), 0.06), (en("folículo", 1), 0.35), (en("absorben"), 0.35), (en("así"), 1.0)))
     k = O["PELO_A"].data.shape_keys.key_blocks["crecimiento"]
-    for q, v in ((T(4, .45), 0), (T(4, .98), 1)):
+    for q, v in ((en("alargarían"), 0), (corte, 1)):
         clave(k, "value", q, v)
     v, c = torno([(0.034 * math.sin(math.pi * j / 6), -0.034 * math.cos(math.pi * j / 6)) for j in range(7)], 10)
     malla = objeto("ATP_MALLA", v, c, M["atp"], bpy.data.collections["CUERO_CABELLUDO"])
@@ -796,9 +818,8 @@ def animar(T, M, rig, cam):
         o = bpy.data.objects.new(f"ATP_{n + 1:02d}", me)
         col.objects.link(o)
         o.scale = (0, 0, 0)
-        q, primero = T(4, .24) + n * 3.1, True
-        dur = random.uniform(70, 110)
-        while q + dur < T(6, 0):  # sigue en la falla: A es el folículo que sí responde
+        q, dur = en("producirían") + n * 1.7, random.uniform(60, 95)
+        while q + dur < T(6):  # sigue en la falla: A es el folículo que sí responde
             dx, dz = random.choice(fuentes)
             lado = random.choice((-1, 1)) * random.uniform(0.11, 0.17)
             p0 = Vector((FOL_A + dx, -0.14, BULBO_Z + dz))
@@ -810,22 +831,22 @@ def animar(T, M, rig, cam):
                 clave(o, "scale", q + dur * t, (s, s, s))
             q += dur + random.uniform(4, 20)
 
-    # Falla: el folículo B se tiñe, el haz rebota y el diodo central se cambia por el LED
-    perillas(M["foliculo_b"], "falla", ((T(5, 0), 0), (T(5, .10), 1)))
+    # Falla: B se tiñe en «cerrado», el haz rebota y en «luces rojas» se enciende el LED que reemplaza al diodo central
+    perillas(M["foliculo_b"], "falla", ((en("cerrado", 1, -.2), 0), (en("cerrado", 1, .35), 1)))
     for o, de, a in ((O["DIODO_5"], True, False), (O["LED_GENERICO"], False, True), (O["CONO_LED"], False, True)):
-        for q, v in ((0, a), (T(5, 0), de), (T(6, .12), a)):  # fuera de la falla, el peine conserva sus 9 diodos
+        for q, v in ((0, a), (T(5), de), (T(6) + 18, a)):  # fuera de la falla, el peine conserva sus 9 diodos
             clave(o, "hide_render", q, v)
+    golpe = en("luz", 4)
     for o in O["REBOTE"].children:
-        for q, v in ((0, True), (T(5, .09), False), (T(6, 0), True)):
+        for q, v in ((0, True), (golpe, False), (T(6), True)):
             clave(o, "hide_render", q, v)
-    for q, s in ((T(5, .09), .01), (T(5, .14), 1)):
+    for q, s in ((golpe, .01), (golpe + 9, 1)):
         clave(O["REBOTE"], "scale", q, (s, s, s))
-    for q, s in ((T(5, .42), .001), (T(5, .55), 2.35), (T(6, 0), 2.35), (T(6, .12), .001)):
+    for q, s in ((en("luces"), .001), (en("adorno"), 2.35), (T(6), 2.35), (T(6) + 18, .001)):
         clave(O["CONO"], "scale", q, s, 2)
-    for i, s in ((0, 1), (1, 1)):
-        O["CONO"].scale[i] = s
+    O["CONO"].scale[0] = O["CONO"].scale[1] = 1
     aplicar_cortes()
-    bpy.context.scene.frame_end = fin - 1
+    bpy.context.scene.frame_end = T(7) - 1
 
 
 # ───────────────────────── render ─────────────────────────
@@ -876,12 +897,12 @@ def main():
     a.add_argument("--escala", type=int, default=100)
     a.add_argument("--muestras", type=int, default=32)
     a.add_argument("--paso", type=int, default=1)
-    a.add_argument("--marcas", choices=MARCAS, default="prompt")
+    a.add_argument("--unir", action="store_true", help="une los seis bloques y les pone la voz")
     a = a.parse_args(argv)
     salida = os.path.abspath(a.salida)
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    M, T = crear_materiales(), Tiempo(MARCAS[a.marcas])
+    M, T = crear_materiales(), Tiempo()
     crear_mundo()
     crear_peine(M), crear_haces(M), crear_piel(M), crear_luces()
     rig, cam = crear_camara()
@@ -901,7 +922,7 @@ def main():
         bpy.ops.render.render(write_still=True)
     for b in a.bloque or ():
         nombre = f"bloque-{b}_{NOMBRES[b - 1]}"
-        for q in range(T(b), T(b, 1), a.paso):
+        for q in range(T(b), T(b + 1), a.paso):
             ruta = os.path.join(salida, nombre, f"{(q - T(b)) // a.paso:04d}.png")
             if os.path.exists(ruta):
                 continue  # retoma un render interrumpido
@@ -911,6 +932,14 @@ def main():
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS / a.paso), "-i",
                         os.path.join(salida, nombre, "%04d.png"), "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p",
                         "-r", str(FPS), os.path.join(salida, nombre + ".mp4")], check=True)
+    if a.unir:
+        lista = os.path.join(salida, "lista.txt")
+        with open(lista, "w") as f:
+            f.writelines(f"file 'bloque-{b + 1}_{n}.mp4'\n" for b, n in enumerate(NOMBRES))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", lista, "-i", os.path.join(VOZ, "locucion.mp3"),
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,apad", "-ar", "48000",
+                        "-c:a", "aac", "-b:a", "192k", "-t", f"{T(7) / FPS:.3f}", os.path.join(salida, "con-voz.mp4")], check=True)
+        os.remove(lista)
 
 
 if __name__ == "__main__":

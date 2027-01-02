@@ -1,50 +1,59 @@
 # Ep. 02 · Peine láser capilar
 
-El paquete original venía como Ep. 01, pero ese número ya es de los cables submarinos.
-
 ## 1. Guion de locución
 ```text
-No es magia ni un peine con luces de adorno: así funciona por dentro el peine láser que promete estimular el pelo.
+Este peine tiene láseres de verdad entre las púas.
 
-Al abrir la carcasa, la pieza clave son sus diodos láser de baja potencia, calibrados alrededor de seiscientos cincuenta nanómetros y pocos milivatios. Es luz fría que atraviesa la superficie de la piel sin quemar.
+Al abrirlo aparece una fila de diodos láser. Cada uno emite luz roja, de unos seiscientos cincuenta nanómetros. Es tan débil que no calienta la piel.
 
-Segundo paso: las púas ópticas separan el cabello para que el haz llegue directo al cuero cabelludo, mientras la microcorriente o vibración apoya el flujo sanguíneo local. Allí, las mitocondrias del folículo absorben esa luz y producen más energía celular, llamada a te pe, para alargar la fase de crecimiento.
+Pero el cabello bloquea buena parte de esa luz. Para eso están las púas. Separan el cabello y abren un camino directo hasta el cuero cabelludo.
 
-¿Dónde está el límite? Si el folículo ya está cerrado o el equipo usa ledes baratos sin potencia ni longitud de onda real, no hace absolutamente nada.
+¿Y qué hace la luz ahí abajo? La hipótesis más aceptada es que las mitocondrias del folículo la absorben. Así producirían más energía y alargarían la fase de crecimiento.
 
-¿Ya probaste uno o te parece puro marketing? Déjalo en los comentarios y sigue a Corte Técnico.
+¿Dónde está el límite? En un folículo ya cerrado, la luz no tiene nada que activar. Tampoco sirve un equipo con luces rojas de adorno, sin la potencia ni la longitud de onda correctas. Y los ensayos duran apenas seis meses.
+
+Después de verlo por dentro, ¿lo probarías tú o te parece puro marketing?
 ```
-151 palabras · ≈ 49 s de voz a 3,07 palabras/s (Tony)
+144 palabras · 47 s de voz, medidos en la toma final de Tony
 
-**Sin cerrar:** el revisor marca 3 errores (5 párrafos en vez de 6, gancho de 22 palabras y un cierre que no termina en pregunta). El texto es el original; la versión corregida está en [`guion-propuesto.md`](guion-propuesto.md), a la espera de aprobación.
+[`voz/locucion.mp3`](voz/locucion.mp3) es la locución y [`voz/tiempos.json`](voz/tiempos.json) tiene el segundo en que empieza y termina cada palabra: sirve para los subtítulos y es lo que mueve la escena.
 
 ## 2. Escenas
-- **Identidad visual fija:** fondo `#0B1117`, carcasa gris titanio `#2A3441`, tipografía **Inter / Space Grotesk** en blanco humo `#E6EDF3`, energía/señales/microcorriente en cian eléctrico `#00E5FF` (con un destello fino rojo-anaranjado solo en el núcleo del haz para representar físicamente la longitud de onda de `650 nm`), y alerta/punto de falla en naranja industrial `#FF5722`.
-- **Subtítulos y marca:** banda limpia palabra por palabra en zona segura inferior y logotipo `@cortetecnico` discreto arriba a la izquierda durante todo el video.
+Tiempos reales de la voz, a 30 cuadros por segundo. Después van los 4,5 s del final con las cuentas: 52 s en total.
 
-| Tiempo | Bloque | Acción visual y cámara (Blender 3D / Remotion) | Etiquetas en pantalla |
-| :--- | :--- | :--- | :--- |
-| **0:00 – 0:04** | **Gancho** | Peine láser en perspectiva isométrica sobre `#0B1117`. La mitad superior de la carcasa `#2A3441` se desliza hacia arriba (*exploded cutaway*) revelando placa PCB, batería y diodos en un solo movimiento seco. Cámara hace *dolly-in* rápido. | `NO ES UN PEINE CON LUCES` |
-| **0:04 – 0:15** | **Mecanismo · Paso 1 (Diodos)** | Zoom macro a la hilera de diodos láser de baja potencia (`~5 mW`). Se encienden haces coherentes en cian `#00E5FF` con núcleo rojo tenue que penetran una sección translúcida de epidermis sin generar calor. | `DIODOS LÁSER · 650 nm` / `Luz fría · Sin quemar` |
-| **0:15 – 0:26** | **Mecanismo · Paso 2 (Púas guía + flujo)** | Paneo lateral siguiendo las **púas difusoras/separadoras** que abren dos grupos de cabellos geométricos para despejar el paso de la luz. Ondas cian de microcorriente/vibración recorren los capilares bajo la piel. | `PÚAS GUÍA` / `Flujo sanguíneo ↑` |
-| **0:26 – 0:36** | **Mecanismo · Paso 3 (ATP celular)** | *Cutaway* macro del bulbo capilar debilitado. Al recibir los fotones, brillan partículas cian dentro de las mitocondrias de la raíz representando aumento de **ATP** y extensión de la fase anágena. | `FOTOBIOMODULACIÓN` / `+ATP celular` |
-| **0:36 – 0:50** | **Punto de falla / Límite real** | Transición rápida con acento naranja `#FF5722`. Pantalla dividida en el mismo bloque 3D: **(A)** folículo completamente cerrado/fibrosado donde la luz rebota sin respuesta (`Folículo inactivo`), y **(B)** un LED genérico barato emitiendo un cono ancho y difuso que no alcanza la raíz (`LED decorativo ≠ láser`). | `LÍMITE REAL` / `Sin constancia o folículo cerrado = 0 efecto` |
-| **0:50 – 0:56** | **Cierre interactivo** | *Pull-back* a la vista isométrica completa del peine con su contorno técnico limpiándose. Pregunta de debate centrada en `#E6EDF3` y placa breve de **Corte Técnico** (`@cortetecnico`). | `¿SIRVE O ES MARKETING?` |
+### Escena 1 · Gancho · 0–2,5 s (cuadros 0–76)
+- **Se ve:** el peine cerrado, titanio `#2A3441`, en diagonal. En «láseres» se encienden en fila los haces entre las púas, cian `#00E5FF` con núcleo rojo.
+- **Cámara y transición:** arranca en movimiento y se acerca a las púas, casi de frente para que ninguna tape un haz.
+- **Texto en pantalla:** `LÁSER DE VERDAD`
 
-**Marcas con la voz real.** Las de la tabla son las del paquete y suman 56 s. Leído por Tony, el guion cae en otros tiempos; la escena se resincroniza con `--marcas voz`:
+### Escena 2 · Mecanismo 1 · 2,5–10,5 s (cuadros 76–316)
+- **Se ve:** en «Al abrirlo» la carcasa frontal se separa y sube; queda el corte en blanco humo `#E6EDF3` con placa, batería y nueve diodos. En «emite luz» los haces se prenden uno a uno y tocan la piel.
+- **Cámara y transición:** entra por el corte hasta el macro de los diodos y baja con la luz hasta la piel.
+- **Texto en pantalla:** `DIODOS LÁSER` → `650 nm` → `LUZ FRÍA`
 
-| Bloque | Tabla | Con la voz |
-|---|---|---|
-| 1 Gancho | 0–4 s | 0–7,2 s |
-| 2 Diodos | 4–15 s | 7,2–18,6 s |
-| 3 Púas y flujo | 15–26 s | 18,6–27,4 s |
-| 4 ATP | 26–36 s | 27,4–34,9 s |
-| 5 Límite | 36–50 s | 34,9–43,6 s |
-| 6 Cierre | 50–56 s | 43,6–49,2 s |
+### Escena 3 · Mecanismo 2 · 10,5–18,4 s (cuadros 316–553)
+- **Se ve:** el cabello cruza los haces y los apaga a la mitad. Las púas se iluminan al nombrarlas; en «Separan» abren el cabello, la luz vuelve a pleno y en «cuero cabelludo» entra en la piel.
+- **Cámara y transición:** macro entre dos púas y desplazamiento lateral hasta el folículo activo.
+- **Texto en pantalla:** `PÚAS GUÍA` → `CAMINO LIBRE`
 
-Los bloques 3 y 4 salen del mismo párrafo; el corte en 27,4 s es una estimación.
+### Escena 4 · Mecanismo 3 · 18,4–29,1 s (cuadros 553–873)
+- **Se ve:** el bulbo en corte. Las mitocondrias se marcan al nombrarlas y se encienden en «absorben»; en «energía» suben las partículas de ATP y en «crecimiento» el cabello engrosa y se alarga.
+- **Cámara y transición:** desciende por el haz hasta el bulbo, lo rodea y sube siguiendo el cabello.
+- **Texto en pantalla:** `MITOCONDRIAS` → `HIPÓTESIS: +ATP`
+
+### Escena 5 · Punto de falla · 29,1–42,5 s (cuadros 873–1274)
+- **Se ve:** corte seco. El folículo cerrado se tiñe de `#FF5722` en «cerrado» y el haz rebota. En «luces rojas» se enciende un led de adorno con un cono difuso que muere en la superficie, al lado del láser que sí llega al bulbo.
+- **Cámara y transición:** rodea el folículo cerrado y retrocede hasta ver los tres casos juntos.
+- **Texto en pantalla:** `FOLÍCULO CERRADO` → `LED DE ADORNO ≠ LÁSER` → `ENSAYOS: 6 MESES`
+
+### Escena 6 · Cierre · 42,5–47,7 s (cuadros 1274–1432)
+- **Se ve:** la piel se retira, la carcasa baja y cierra en «puro marketing». El peine queda entero y quieto.
+- **Cámara y transición:** retroceso hasta la vista isométrica completa.
+- **Texto en pantalla:** `¿LO PROBARÍAS?`
 
 ## 3. Prompt para Blender 3D
+Es el prompt original. Las marcas de tiempo y las ondas de microcorriente quedaron reemplazadas por las escenas de arriba.
+
 ```text
 Actúa como artista técnico senior de Blender (Python/bpy) y director de motion graphics industriales.
 
@@ -77,12 +86,12 @@ Crea la escena base 3D vertical (1080x1920, 30 fps, motor EEVEE Next con AgX Hig
 ```
 
 ### Escena construida
-[`blender/escena_base.py`](blender/escena_base.py) arma todo lo anterior, lo anima y lo renderiza. Necesita Blender 5.x o `pip install bpy` (Python 3.13).
+[`blender/escena_base.py`](blender/escena_base.py) arma la escena, la anima sobre la voz y la renderiza. Necesita Blender 5.x o `pip install bpy` (Python 3.13). Si se regraba la locución, alcanza con reemplazar los dos archivos de `voz/`.
 
 ```
-python3 blender/escena_base.py --blend out/peine-laser.blend          # abrir en Blender
-python3 blender/escena_base.py --bloque 1 2 3 4 5 6 --salida out      # seis MP4 finales
-python3 blender/escena_base.py --bloque 2 --escala 40 --muestras 4 --paso 2   # borrador rápido
+python3 blender/escena_base.py --blend out/peine-laser.blend                 # abrir en Blender
+python3 blender/escena_base.py --bloque 1 2 3 4 5 6 --unir --salida out      # seis MP4 finales y el video con la voz
+python3 blender/escena_base.py --bloque 2 --escala 40 --muestras 4 --paso 2  # borrador rápido
 ```
 
 ![Los seis bloques](escena-base.jpg)
@@ -110,13 +119,13 @@ Abrimos en corte 3D un peine láser capilar LLLT para ver sus diodos de 650 nm, 
 `#CorteTecnico #Ingenieria3D #ComoFunciona #Tecnologia #LLLT`
 
 ## Respaldo
-Las cuatro fuentes del paquete no se pudieron abrir (la red del entorno las bloquea): esto se contrastó por buscador. **Conviene abrirlas antes de publicar.**
+Las fuentes se consultaron por buscador: la red del entorno bloquea las páginas originales. **Conviene abrirlas antes de publicar.**
 
-- **Longitud de onda y clase:** el HairMax LaserComb emite a 655 nm y es Clase 3R ([ensayo de 2009](https://pubmed.ncbi.nlm.nih.gov/19366270/), [FDA K142573](https://fda.innolitics.com/device/K142573)).
-- **«Pocos milivatios»:** la potencia por haz de ese peine no apareció. Otro equipo declara menos de 5 mW por diodo ([K242620](https://510k.innolitics.com/device/K242620)). El paquete cita «haces de <5 mm» en PMC3986893: puede ser una errata de «<5 mW».
-- **Eficacia:** a 26 semanas, entre 18 y 26 cabellos más por cm² con el peine, contra 2 a 9 con el aparato simulado. El estudio lo financió en parte el fabricante ([Jimenez, 2014](https://link.springer.com/article/10.1007/s40257-013-0060-6)).
-- **Mitocondrias y ATP:** es la hipótesis principal, no un hecho cerrado: el mecanismo «no se conoce del todo» ([PMC8906269](https://pmc.ncbi.nlm.nih.gov/articles/PMC8906269/)).
-- **Púas que despejan el camino:** 2 mm de cabello ya reducen la luz un 32–37 % ([ISHRS](https://ishrs.org/red-light-therapy-hair-loss/)).
-- **Sin respaldo: «la microcorriente o vibración apoya el flujo sanguíneo local».** Ninguna fuente encontrada lo sostiene para estos peines.
-- **Discutible: «no hace absolutamente nada»**, dicho de los ledes. Un ensayo de 2025 con gorras solo de ledes encontró más densidad que el aparato simulado, aunque solo al sumar sus tres versiones ([PubMed 39679573](https://pubmed.ncbi.nlm.nih.gov/39679573/)). La frase vale para luces de adorno, no para cualquier led.
-- **«Aprobados por la FDA»:** estos equipos pasan por la vía 510(k): están autorizados (*cleared*), no aprobados.
+- **«Seiscientos cincuenta nanómetros»:** el HairMax LaserComb emite a 655 nm y es Clase 3R ([ensayo de 2009](https://pubmed.ncbi.nlm.nih.gov/19366270/), [FDA K142573](https://fda.innolitics.com/device/K142573)).
+- **«El cabello bloquea buena parte de esa luz»:** 2 mm de cabello ya la reducen un 32–37 % ([ISHRS](https://ishrs.org/red-light-therapy-hair-loss/)).
+- **«La hipótesis más aceptada» (mitocondrias y energía):** el mecanismo «no se conoce del todo», aunque hay varias teorías ([PMC8906269](https://pmc.ncbi.nlm.nih.gov/articles/PMC8906269/)).
+- **«Los ensayos duran apenas seis meses»:** 26 semanas, con entre 18 y 26 cabellos más por cm² contra 2 a 9 del aparato simulado. El estudio lo financió en parte el fabricante ([Jimenez, 2014](https://link.springer.com/article/10.1007/s40257-013-0060-6)).
+- **«Luces rojas de adorno»:** la frase apunta a luces sin potencia ni longitud de onda adecuadas, no a cualquier led. Un ensayo de 2025 con gorras solo de ledes encontró más densidad que el aparato simulado, aunque solo al sumar sus tres versiones ([PubMed 39679573](https://pubmed.ncbi.nlm.nih.gov/39679573/)).
+- **Sin fuente textual: «no calienta la piel».** Es coherente con la baja potencia, y una revisión habla de dosis demasiado bajas para un efecto térmico ([PMC3944668](https://pmc.ncbi.nlm.nih.gov/articles/PMC3944668)), pero nadie lo dice con esas palabras.
+- **Sin fuente textual: «en un folículo ya cerrado, la luz no tiene nada que activar».** Los ensayos se hicieron en personas con caída en curso, no sobre zonas sin folículos. Es una inferencia razonable, no un dato medido.
+- Si en los comentarios aparece «aprobado por la FDA»: estos equipos pasan por la vía 510(k), están autorizados (*cleared*), no aprobados.
